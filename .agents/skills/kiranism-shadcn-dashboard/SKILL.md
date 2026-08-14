@@ -1,7 +1,7 @@
 ---
 name: kiranism-shadcn-dashboard
 description: |
-  Guide for building features, pages, tables, forms, themes, and navigation in this Next.js 16 shadcn dashboard template. Use this skill whenever the user wants to add a new page, create a feature module, build a data table, add a form, configure navigation items, add a theme, set up RBAC access control, or work with the dashboard's patterns and conventions. Also triggers when adding routes under /dashboard, working with Clerk auth/orgs/billing, creating mock APIs, or modifying the sidebar. Even if the user doesn't mention "dashboard" explicitly — if they're adding UI, pages, or features to this project, use this skill.
+  Guide for building features, pages, tables, forms, themes, and navigation in this Next.js 16 shadcn dashboard template. Use this skill whenever the user wants to add a new page, create a feature module, build a data table, add a form, configure navigation items, add a theme, or work with the dashboard's patterns and conventions. Also triggers when adding routes under /dashboard, working with Clerk auth, creating mock APIs, or modifying the sidebar. Even if the user doesn't mention "dashboard" explicitly — if they're adding UI, pages, or features to this project, use this skill.
 ---
 
 # Dashboard Development Guide
@@ -398,7 +398,7 @@ export default async function Page(props: PageProps) {
 }
 ```
 
-**PageContainer props**: `scrollable`, `pageTitle`, `pageDescription`, `pageHeaderAction` (React node for the top-right button), `infoContent` (help sidebar), `access` + `accessFallback` (RBAC gating).
+**PageContainer props**: `scrollable`, `pageTitle`, `pageDescription`, `pageHeaderAction` (React node for the top-right button), `infoContent` (help sidebar), `access` + `accessFallback` (conditional content gating).
 
 **Detail/Edit page** (`src/app/dashboard/<name>/[id]/page.tsx`):
 
@@ -457,7 +457,7 @@ export const Icons = { /* ...existing */ cart: IconShoppingCart };
 
 Never import `@tabler/icons-react` anywhere else. Always use `Icons.keyName`.
 
-**Existing icon keys** (partial): `dashboard`, `product`, `kanban`, `chat`, `forms`, `user`, `teams`, `billing`, `settings`, `add`, `edit`, `trash`, `search`, `check`, `close`, `clock`, `ellipsis`, `text`, `calendar`, `upload`, `spinner`, `chevronDown/Left/Right/Up`, `sun`, `moon`, `palette`, `pro`, `workspace`, `notification`.
+**Existing icon keys** (partial): `dashboard`, `product`, `user`, `settings`, `add`, `edit`, `trash`, `search`, `check`, `close`, `clock`, `ellipsis`, `text`, `calendar`, `upload`, `spinner`, `chevronDown/Left/Right/Up`, `sun`, `moon`, `palette`, `notification`.
 
 ---
 
@@ -574,21 +574,9 @@ See [references/query-abstractions.md](references/query-abstractions.md) for why
 
 ---
 
-## Navigation & RBAC
+## Navigation
 
-Configure in `src/config/nav-config.ts`. Items are filtered client-side in `src/hooks/use-nav.ts` using Clerk.
-
-**Access control properties** on nav items:
-
-- `requireOrg: boolean` — requires active Clerk organization
-- `permission: string` — requires specific Clerk permission
-- `role: string` — requires specific Clerk role
-- `plan: string` — requires subscription plan (server-side)
-- `feature: string` — requires feature flag (server-side)
-
-Items without `access` are visible to everyone. All client-side checks are synchronous — no loading states.
-
----
+Configure in `src/config/nav-config.ts`. Items are rendered directly in `src/hooks/use-nav.ts` (a pass-through). Add a nav item by adding an entry to the relevant group; `useFilteredNavItems()` is where you'd add role-based filtering if you introduce it.
 
 ## Themes
 

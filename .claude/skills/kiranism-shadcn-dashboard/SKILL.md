@@ -1,7 +1,7 @@
 ---
 name: kiranism-shadcn-dashboard
 description: |
-  Guide for building features, pages, tables, forms, themes, and navigation in this Next.js 16 shadcn dashboard template. Use this skill whenever the user wants to add a new page, create a feature module, build a data table, add a form, configure navigation items, add a theme, set up RBAC access control, or work with the dashboard's patterns and conventions. Also triggers when adding routes under /dashboard, working with Clerk auth/orgs/billing, creating mock APIs, or modifying the sidebar. Even if the user doesn't mention "dashboard" explicitly — if they're adding UI, pages, or features to this project, use this skill.
+  Guide for building features, pages, tables, forms, themes, and navigation in this Next.js 16 shadcn dashboard template. Use this skill whenever the user wants to add a new page, create a feature module, build a data table, add a form, configure navigation items, add a theme, or work with the dashboard's patterns and conventions. Also triggers when adding routes under /dashboard, working with Clerk auth, creating mock APIs, or modifying the sidebar. Even if the user doesn't mention "dashboard" explicitly — if they're adding UI, pages, or features to this project, use this skill.
 ---
 
 # Dashboard Development Guide
@@ -293,7 +293,7 @@ const form = useAppForm({
 
 ## 5. Navigation, Search Params, Icons, Themes
 
-- **Nav**: `src/config/nav-config.ts` — groups with RBAC `access` property
+- **Nav**: `src/config/nav-config.ts` — groups of nav items; `useFilteredNavItems()` in `src/hooks/use-nav.ts` is a pass-through
 - **Search params**: `src/lib/searchparams.ts` — add new params with `parseAsString`/`parseAsInteger`
 - **Icons**: `src/components/icons.tsx` — single source of truth, never import `@tabler/icons-react` directly
 - **Themes**: `src/styles/themes/<name>.css` with OKLCH colors, register in `theme.config.ts`

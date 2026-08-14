@@ -23,11 +23,9 @@ import {
   IconCircleCheck,
   IconCirclePlus,
   IconCircleX,
-  IconClipboardText,
   IconClock,
   IconCode,
   IconCommand,
-  IconCreditCard,
   IconDeviceLaptop,
   IconDots,
   IconDotsVertical,
@@ -40,7 +38,6 @@ import {
   IconFileTypeDoc,
   IconFileTypeXls,
   IconFileZip,
-  IconFolder,
   IconGripVertical,
   IconHelpCircle,
   IconInfoCircle,
@@ -49,7 +46,6 @@ import {
   IconLayoutKanban,
   IconLayoutSidebar,
   IconLoader2,
-  IconLock,
   IconLogin,
   IconLogout,
   IconMessage,
@@ -60,10 +56,8 @@ import {
   IconPaperclip,
   IconPhone,
   IconPhoto,
-  IconPizza,
   IconPlus,
   IconProps,
-  IconRosetteDiscountCheck,
   IconSearch,
   IconSelector,
   IconSend,
@@ -71,8 +65,6 @@ import {
   IconShare,
   IconSlash,
   IconSparkles,
-  IconStack2,
-  IconStar,
   IconSun,
   IconTrash,
   IconTrendingDown,
@@ -86,7 +78,6 @@ import {
   IconUserX,
   IconUsers,
   IconVideo,
-  IconCrown,
   IconX
 } from '@tabler/icons-react';
 
@@ -184,14 +175,8 @@ export const Icons = {
   palette: IconPalette,
 
   // Commerce / Plans
-  billing: IconCreditCard,
-  creditCard: IconCreditCard,
   product: IconBox,
-  pro: IconCrown,
-  exclusive: IconStar,
   sparkles: IconSparkles,
-  badgeCheck: IconRosetteDiscountCheck,
-  lock: IconLock,
 
   // Data / Charts
   trendingDown: IconTrendingDown,
@@ -213,11 +198,7 @@ export const Icons = {
   toastLoading: IconLoader2,
 
   // Misc
-  pizza: IconPizza,
-  workspace: IconFolder,
-  forms: IconClipboardText,
   slash: IconSlash,
   calendar: IconCalendar,
-  galleryVerticalEnd: IconStack2,
   moreHorizontal: IconDots
 };
